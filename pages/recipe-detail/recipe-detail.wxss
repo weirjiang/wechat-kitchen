@@ -1,0 +1,47 @@
+.page { padding: 28rpx 28rpx 60rpx; }
+.head { background: #fff; border-radius: 20rpx; padding: 28rpx; margin-bottom: 24rpx; }
+.head-row { display: flex; align-items: center; gap: 16rpx; }
+.name { font-size: 40rpx; font-weight: 700; color: #3d2e1e; }
+.stats { margin-top: 12rpx; font-size: 26rpx; color: #d97b28; }
+.tags { margin-top: 14rpx; display: flex; gap: 12rpx; }
+.tag { font-size: 22rpx; padding: 6rpx 20rpx; border-radius: 999rpx; background: #fdebd9; color: #d97b28; }
+
+.section { background: #fff; border-radius: 20rpx; padding: 28rpx; margin-bottom: 24rpx; }
+.sec-title { display: block; font-size: 26rpx; font-weight: 600; color: #a08b74; margin-bottom: 18rpx; }
+
+.mat { display: flex; justify-content: space-between; padding: 10rpx 0; border-bottom: 1rpx dashed #f0e5d6; }
+.mat:last-child { border-bottom: none; }
+.mat-name { font-size: 28rpx; color: #3d2e1e; }
+.mat-amount { font-size: 26rpx; color: #a08b74; }
+
+.step { display: flex; gap: 16rpx; margin-bottom: 18rpx; }
+.step:last-child { margin-bottom: 0; }
+.step-no {
+  width: 40rpx; height: 40rpx; border-radius: 50%; flex-shrink: 0;
+  background: #fdebd9; color: #d97b28; font-size: 24rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-text { font-size: 28rpx; color: #3d2e1e; line-height: 40rpx; }
+
+.source { font-size: 26rpx; color: #6b5b47; word-break: break-all; }
+
+.log {
+  display: flex; align-items: center; gap: 16rpx; padding: 14rpx 0;
+  border-bottom: 1rpx dashed #f0e5d6;
+}
+.log:last-child { border-bottom: none; }
+.log-thumb { width: 72rpx; height: 72rpx; border-radius: 12rpx; }
+.log-dot { width: 72rpx; height: 72rpx; border-radius: 12rpx; background: #f7ead9; }
+.log-date { font-size: 26rpx; color: #6b5b47; flex-shrink: 0; }
+.log-note { font-size: 24rpx; color: #a08b74; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-stars { font-size: 24rpx; color: #e8a13a; }
+
+.actions { display: flex; gap: 18rpx; margin-top: 10rpx; }
+.btn {
+  flex: 1; height: 88rpx; border-radius: 44rpx;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; color: #6b5b47; font-size: 28rpx;
+  border: 1rpx solid #eadfce;
+}
+.btn.primary { background: #e8833a; color: #fff; border-color: #e8833a; font-weight: 600; }
+.btn.danger { color: #c0392b; }

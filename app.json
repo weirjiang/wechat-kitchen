@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/today/today",
+    "pages/recipes/recipes",
+    "pages/calendar/calendar",
+    "pages/recipe-detail/recipe-detail",
+    "pages/recipe-edit/recipe-edit",
+    "pages/log-detail/log-detail",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTitleText": "叫我厨",
+    "navigationBarBackgroundColor": "#fff7ef",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fff7ef",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#9a8f84",
+    "selectedColor": "#e8833a",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/today/today", "text": "今天" },
+      { "pagePath": "pages/recipes/recipes", "text": "菜谱" },
+      { "pagePath": "pages/calendar/calendar", "text": "日历" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

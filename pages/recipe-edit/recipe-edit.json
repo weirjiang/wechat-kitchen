@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "material-editor": "/components/material-editor/index",
+    "photo-picker": "/components/photo-picker/index",
+    "van-button": "@vant/weapp/button/index"
+  }
+}

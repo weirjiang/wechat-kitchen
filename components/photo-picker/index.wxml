@@ -1,0 +1,10 @@
+<view class="picker">
+  <view class="thumb" wx:for="{{fileIds}}" wx:key="*this">
+    <image class="img" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="onPreview" />
+    <view class="x" data-index="{{index}}" catchtap="onRemove">×</view>
+  </view>
+  <view class="add" wx:if="{{fileIds.length < max}}" bindtap="onAdd">
+    <text class="plus">＋</text>
+    <text class="hint">{{fileIds.length}}/{{max}}</text>
+  </view>
+</view>

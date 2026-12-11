@@ -1,0 +1,18 @@
+<view class="grid">
+  <view class="week-row">
+    <text class="wd" wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</text>
+  </view>
+
+  <view class="days">
+    <view class="cell {{item.blank ? 'blank' : ''}} {{item.key === todayK ? 'today' : ''}}"
+          wx:for="{{cells}}" wx:key="index"
+          data-key="{{item.key}}" bindtap="onCellTap">
+      <block wx:if="{{!item.blank}}">
+        <image class="thumb" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}" />
+        <view class="dot" wx:elif="{{item.logs.length}}"></view>
+        <text class="num">{{item.day}}</text>
+        <view class="count" wx:if="{{item.logs.length > 1}}">{{item.logs.length}}</view>
+      </block>
+    </view>
+  </view>
+</view>

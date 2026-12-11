@@ -1,0 +1,32 @@
+.grid { background: #ffffff; border-radius: 20rpx; padding: 20rpx; }
+.week-row { display: flex; margin-bottom: 8rpx; }
+.wd { flex: 1; text-align: center; font-size: 22rpx; color: #b0a08c; }
+.days { display: flex; flex-wrap: wrap; }
+.cell {
+  width: calc(100% / 7); aspect-ratio: 1; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; padding: 4rpx;
+}
+.cell.blank { pointer-events: none; }
+.cell.today .num {
+  background: #e8833a; color: #ffffff;
+  border-radius: 50%;
+}
+.thumb {
+  position: absolute; inset: 6rpx; width: calc(100% - 12rpx); height: calc(100% - 12rpx);
+  border-radius: 10rpx; z-index: 1;
+}
+.dot {
+  position: absolute; bottom: 10rpx; left: 50%; transform: translateX(-50%);
+  width: 10rpx; height: 10rpx; border-radius: 50%; background: #e8833a; z-index: 2;
+}
+.num {
+  font-size: 28rpx; color: #4a3c2c; z-index: 1;
+  width: 44rpx; height: 44rpx; line-height: 44rpx; text-align: center;
+}
+.count {
+  position: absolute; top: 2rpx; right: 2rpx; z-index: 2;
+  min-width: 30rpx; height: 30rpx; border-radius: 999rpx;
+  background: #e8833a; color: #fff; font-size: 20rpx;
+  display: flex; align-items: center; justify-content: center; padding: 0 6rpx;
+}

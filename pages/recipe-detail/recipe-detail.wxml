@@ -1,0 +1,53 @@
+<view class="page" wx:if="{{r}}">
+  <view class="head">
+    <view class="head-row">
+      <text class="name">{{r.title}}</text>
+    </view>
+    <view class="stats">
+      <text>做过 {{r.cookCount || 0}} 次 · {{lastText}}</text>
+    </view>
+    <view class="tags">
+      <text class="tag" wx:if="{{r.category}}">{{r.category}}</text>
+      <text class="tag" wx:if="{{r.duration}}">{{r.duration}}</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{r.materials.length}}">
+    <text class="sec-title">材料</text>
+    <view class="mat" wx:for="{{r.materials}}" wx:key="index">
+      <text class="mat-name">{{item.name}}</text>
+      <text class="mat-amount">{{item.amount}}</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{r.steps.length}}">
+    <text class="sec-title">步骤</text>
+    <view class="step" wx:for="{{r.steps}}" wx:key="index">
+      <text class="step-no">{{index + 1}}</text>
+      <text class="step-text">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{r.source}}">
+    <text class="sec-title">来源</text>
+    <text class="source">{{r.source}}</text>
+  </view>
+
+  <view class="section">
+    <text class="sec-title">历史记录</text>
+    <van-empty wx:if="{{!logs.length}}" description="还没做过这道菜" />
+    <view class="log" wx:for="{{logs}}" wx:key="_id" data-id="{{item._id}}" bindtap="onOpenLog">
+      <image class="log-thumb" src="{{item.photos[0]}}" mode="aspectFill" wx:if="{{item.photos.length}}" />
+      <view class="log-dot" wx:else></view>
+      <text class="log-date">{{item.dateText}}</text>
+      <text class="log-note">{{item.note || item.title}}</text>
+      <text class="log-stars" wx:if="{{item.rating}}">{{item.rating}}★</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <view class="btn primary" bindtap="onCookedToday">今天做了它</view>
+    <view class="btn" bindtap="onEdit">编辑</view>
+    <view class="btn danger" bindtap="onDelete">删除</view>
+  </view>
+</view>

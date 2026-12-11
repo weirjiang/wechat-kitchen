@@ -1,0 +1,26 @@
+.page { padding: 28rpx 28rpx 60rpx; }
+.month-bar { display: flex; align-items: center; justify-content: center; gap: 40rpx; margin-bottom: 20rpx; }
+.month { font-size: 32rpx; font-weight: 600; color: #3d2e1e; min-width: 220rpx; text-align: center; }
+.arrow {
+  width: 64rpx; height: 64rpx; border-radius: 50%; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40rpx; color: #6b5b47;
+}
+
+.day-section { background: #fff; border-radius: 20rpx; padding: 28rpx; margin-top: 24rpx; }
+.sec-title { display: block; font-size: 26rpx; font-weight: 600; color: #a08b74; margin-bottom: 10rpx; }
+.log { display: flex; align-items: center; gap: 16rpx; padding: 16rpx 0; border-bottom: 1rpx dashed #f0e5d6; }
+.log:last-child { border-bottom: none; }
+.log-thumb { width: 88rpx; height: 88rpx; border-radius: 12rpx; flex-shrink: 0; }
+.log-dot { width: 88rpx; height: 88rpx; border-radius: 12rpx; background: #f7ead9; flex-shrink: 0; }
+.log-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6rpx; }
+.log-title { font-size: 30rpx; color: #3d2e1e; font-weight: 600; }
+.log-note { font-size: 24rpx; color: #a08b74; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-stars { font-size: 24rpx; color: #e8a13a; flex-shrink: 0; }
+
+.tip { margin-top: 30rpx; text-align: center; font-size: 24rpx; color: #bfa887; }
+
+.popup-title { font-size: 32rpx; font-weight: 600; color: #3d2e1e; margin-bottom: 16rpx; }
+.rate-row { display: flex; align-items: center; padding: 16rpx 32rpx; gap: 24rpx; }
+.rate-label { font-size: 28rpx; color: #6b5b47; width: 96rpx; flex-shrink: 0; }
+.popup-photos { padding: 16rpx 32rpx; }

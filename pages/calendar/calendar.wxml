@@ -1,0 +1,41 @@
+<view class="page">
+  <!-- 月份切换 -->
+  <view class="month-bar">
+    <view class="arrow" bindtap="onPrevMonth">‹</view>
+    <text class="month">{{year}} 年 {{month + 1}} 月</text>
+    <view class="arrow" bindtap="onNextMonth">›</view>
+  </view>
+
+  <month-grid year="{{year}}" month="{{month}}" logs="{{monthLogs}}" bind:selectday="onSelectDay" />
+
+  <!-- 当天记录列表 -->
+  <view class="day-section" wx:if="{{dayLogs.length}}">
+    <text class="sec-title">{{selectedKey}} 的下厨记录</text>
+    <view class="log" wx:for="{{dayLogs}}" wx:key="_id" data-id="{{item._id}}" bindtap="onOpenLog">
+      <image class="log-thumb" src="{{item.photos[0]}}" mode="aspectFill" wx:if="{{item.photos.length}}" />
+      <view class="log-dot" wx:else></view>
+      <view class="log-body">
+        <text class="log-title">{{item.title}}</text>
+        <text class="log-note" wx:if="{{item.note}}">{{item.note}}</text>
+      </view>
+      <text class="log-stars" wx:if="{{item.rating}}">{{item.rating}}★</text>
+    </view>
+  </view>
+  <view class="tip" wx:else>点月历上的日期，看记录或记一笔</view>
+
+  <!-- 快速记一笔弹层 -->
+  <van-popup show="{{showAdd}}" position="bottom" round custom-style="padding: 32rpx;" bind:close="onCloseAdd">
+    <view class="popup-title">{{addDate}} 记一笔</view>
+    <van-field value="{{form.title}}" label="菜名" placeholder="做了什么？如：番茄炒蛋" border="{{false}}" bind:change="onFormTitle" />
+    <van-field value="{{form.note}}" label="心得" type="textarea" placeholder="一句话，如：今天盐少了" autosize border="{{false}}" bind:change="onFormNote" />
+    <view class="rate-row">
+      <text class="rate-label">评分</text>
+      <van-rate value="{{form.rating}}" size="26" color="#e8a13a" void-color="#e5d9c8" bind:change="onFormRate" />
+    </view>
+    <view class="popup-photos">
+      <text class="rate-label">照片（最多 3 张）</text>
+      <photo-picker value="{{form.photos}}" max="{{3}}" bind:change="onFormPhotos" />
+    </view>
+    <van-button round block color="#e8833a" loading="{{saving}}" custom-style="margin-top: 24rpx;" bind:click="onQuickSave">记好了</van-button>
+  </van-popup>
+</view>

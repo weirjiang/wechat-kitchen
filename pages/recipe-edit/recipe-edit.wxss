@@ -1,0 +1,17 @@
+.page { padding: 28rpx 28rpx 80rpx; }
+.field { margin-bottom: 34rpx; }
+.label { display: block; font-size: 26rpx; color: #a08b74; margin-bottom: 14rpx; }
+.input {
+  height: 84rpx; padding: 0 24rpx; background: #fff;
+  border-radius: 14rpx; border: 1rpx solid #eadfce; font-size: 30rpx;
+  box-sizing: border-box;
+}
+.row2 { display: flex; gap: 20rpx; }
+.half { flex: 1; }
+.picker-val {
+  height: 84rpx; padding: 0 24rpx; background: #fff;
+  border-radius: 14rpx; border: 1rpx solid #eadfce;
+  font-size: 30rpx; color: #3d2e1e;
+  display: flex; align-items: center;
+}
+.picker-val.ph { color: #c4b8ab; }

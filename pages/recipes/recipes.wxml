@@ -1,0 +1,48 @@
+<view class="page">
+  <van-search value="{{keyword}}" placeholder="搜菜名或材料，如：鸡蛋" bind:change="onKeyword" />
+
+  <!-- 分类 / 耗时筛选 -->
+  <view class="filters">
+    <view class="fgroup">
+      <text class="flabel">分类</text>
+      <view class="chips">
+        <view class="chip {{catFilter === item ? 'on' : ''}}"
+              wx:for="{{categories}}" wx:key="*this"
+              data-v="{{item}}" bindtap="onCatFilter">{{item}}</view>
+      </view>
+    </view>
+    <view class="fgroup">
+      <text class="flabel">耗时</text>
+      <view class="chips">
+        <view class="chip {{durFilter === item ? 'on' : ''}}"
+              wx:for="{{durations}}" wx:key="*this"
+              data-v="{{item}}" bindtap="onDurFilter">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <van-empty wx:if="{{searched && !loading && !list.length}}" description="没有匹配的菜" />
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="onDetail">
+      <image class="cover" src="{{item.coverImage}}" mode="aspectFill" wx:if="{{item.coverImage}}" lazy-load="{{true}}" />
+      <view class="cover empty" wx:else>🍳</view>
+      <view class="info">
+        <view class="row1">
+          <text class="name">{{item.title}}</text>
+          <text class="tag" wx:if="{{item.category}}">{{item.category}}</text>
+          <text class="tag" wx:if="{{item.duration}}">{{item.duration}}</text>
+        </view>
+        <view class="row2">
+          <text>做过 {{item.cookCount || 0}} 次 · {{item.lastText}}</text>
+        </view>
+        <view class="mats" wx:if="{{item.materials.length}}">
+          {{item.materials[0].name}}{{item.materials[1] ? ' / ' + item.materials[1].name : ''}}{{item.materials[2] ? ' / ' + item.materials[2].name : ''}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 新建入口 -->
+  <view class="fab" bindtap="onAdd">＋</view>
+</view>

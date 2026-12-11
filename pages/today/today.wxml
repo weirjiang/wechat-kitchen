@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="header">
+    <text class="title">今天吃什么？</text>
+    <text class="sub">从你的菜谱里抽了 3 道</text>
+  </view>
+
+  <!-- 空态：首次使用无缓存 -->
+  <van-empty wx:if="{{ready && !picks.length}}" description="菜谱还是空的，先加几道菜吧">
+    <van-button round type="primary" color="#e8833a" custom-class="cta" bind:click="onGoAdd">
+      去添加第一道菜
+    </van-button>
+  </van-empty>
+
+  <!-- 候选卡片 -->
+  <view class="cards" wx:else>
+    <dish-card wx:for="{{picks}}" wx:key="_id" dish="{{item}}" last-text="{{item.lastText}}" />
+  </view>
+
+  <!-- 操作区 -->
+  <view class="actions" wx:if="{{picks.length}}">
+    <van-button round icon="replay" color="#e8833a" plain custom-class="reroll"
+                loading="{{loading}}" bind:click="onReroll">再摇一次</van-button>
+    <van-button round color="#e8833a" custom-class="see-all" bind:click="onSeeAll">看全部菜谱</van-button>
+  </view>
+</view>

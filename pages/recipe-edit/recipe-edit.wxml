@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="field">
+    <text class="label">菜名 *</text>
+    <input class="input" value="{{title}}" placeholder="如：番茄炒蛋" bindinput="onTitle" />
+  </view>
+
+  <view class="field row2">
+    <view class="half">
+      <text class="label">分类</text>
+      <picker range="{{categories}}" bindchange="onPickCat">
+        <view class="picker-val {{category ? '' : 'ph'}}">{{category || '选填'}}</view>
+      </picker>
+    </view>
+    <view class="half">
+      <text class="label">耗时</text>
+      <picker range="{{durations}}" bindchange="onPickDur">
+        <view class="picker-val {{duration ? '' : 'ph'}}">{{duration || '选填'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="field">
+    <text class="label">封面（可选，1 张）</text>
+    <photo-picker value="{{coverImage ? [coverImage] : []}}" max="{{1}}" bind:change="onCoverChange" />
+  </view>
+
+  <view class="field">
+    <text class="label">材料</text>
+    <material-editor id="matEditor" />
+  </view>
+
+  <view class="field">
+    <text class="label">步骤</text>
+    <material-editor id="stepEditor" plain="{{true}}" placeholder="一步一条，如：热油下蛋液炒至凝固" />
+  </view>
+
+  <view class="field">
+    <text class="label">来源</text>
+    <input class="input" value="{{source}}" placeholder="下厨房链接 / 谁教的 / 原创" bindinput="onSource" />
+  </view>
+
+  <van-button round block color="#e8833a" loading="{{saving}}" bind:click="onSave">保存</van-button>
+</view>

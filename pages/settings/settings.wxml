@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="card" bindtap="onExport">
+    <view class="c-title">导出全部数据</view>
+    <view class="c-desc">JSON（完整可复原）+ Markdown（直接丢进 Obsidian，含双链）</view>
+  </view>
+
+  <view class="card" bindtap="onRepair">
+    <view class="c-title">重算做菜次数</view>
+    <view class="c-desc">做菜次数偶尔差 1 时，用这个修一修（幂等，随时可跑）</view>
+    <view class="c-result" wx:if="{{counts}}">上次：检查 {{counts.checked}} 道，修正 {{counts.fixed}} 处</view>
+  </view>
+
+  <view class="card" bindtap="onAbout">
+    <view class="c-title">关于</view>
+    <view class="c-desc">叫我厨 · v1</view>
+  </view>
+</view>

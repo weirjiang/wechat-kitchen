@@ -1,0 +1,16 @@
+<view class="editor">
+  <view class="row" wx:for="{{lines}}" wx:key="index">
+    <view class="dot">{{index + 1}}</view>
+    <input
+      class="input"
+      value="{{item}}"
+      data-index="{{index}}"
+      placeholder="{{index === lines.length - 1 ? placeholder : ''}}"
+      placeholder-class="ph"
+      bindinput="onInput"
+      bindconfirm="onConfirm"
+      confirm-type="next"
+    />
+    <view class="del" wx:if="{{lines.length > 1}}" data-index="{{index}}" bindtap="onRemove">×</view>
+  </view>
+</view>

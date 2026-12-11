@@ -1,0 +1,12 @@
+.page { padding: 32rpx 28rpx 60rpx; }
+.header { margin-bottom: 30rpx; }
+.title { display: block; font-size: 44rpx; font-weight: 700; color: #3d2e1e; }
+.sub { display: block; margin-top: 8rpx; font-size: 26rpx; color: #a08b74; }
+
+.cards { display: flex; flex-direction: column; gap: 20rpx; }
+
+.actions {
+  display: flex; gap: 20rpx; margin-top: 40rpx;
+}
+.reroll, .see-all { flex: 1; }
+.cta { width: 360rpx; }

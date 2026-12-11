@@ -1,0 +1,50 @@
+<!-- 新建态 -->
+<view class="page" wx:if="{{isNew}}">
+  <view class="head">
+    <text class="date">{{dateText}}</text>
+    <text class="title">{{title}}</text>
+  </view>
+
+  <view class="field">
+    <text class="label">照片（最多 3 张）</text>
+    <photo-picker value="{{photos}}" max="{{3}}" bind:change="onPhotos" />
+  </view>
+
+  <view class="field">
+    <text class="label">一句话心得</text>
+    <textarea class="ta" value="{{note}}" placeholder="今天盐少了 / 火候刚好" maxlength="100" bindinput="onNote" />
+  </view>
+
+  <view class="field">
+    <text class="label">评分</text>
+    <van-rate value="{{rating}}" size="30" color="#e8a13a" void-color="#e5d9c8" bind:change="onRate" />
+  </view>
+
+  <van-button round block color="#e8833a" loading="{{saving}}" bind:click="onSave">记好了</van-button>
+</view>
+
+<!-- 查看态 -->
+<view class="page" wx:elif="{{log}}">
+  <view class="head">
+    <text class="date">{{log.dateText}}</text>
+    <text class="title">{{log.title}}</text>
+    <van-rate value="{{log.rating || 0}}" size="26" color="#e8a13a" void-color="#e5d9c8" readonly wx:if="{{log.rating}}" />
+  </view>
+
+  <view class="photos" wx:if="{{log.photos.length}}">
+    <image wx:for="{{log.photos}}" wx:key="*this" class="photo"
+           src="{{item}}" mode="aspectFill"
+           data-current="{{item}}" bindtap="onPreview" />
+  </view>
+
+  <view class="note-card" wx:if="{{log.note}}">
+    <text class="note">{{log.note}}</text>
+  </view>
+
+  <view class="link" wx:if="{{linkedRecipe}}" bindtap="onOpenRecipe">
+    <text>关联菜谱：{{linkedRecipe.title}}</text>
+    <text class="link-arrow">›</text>
+  </view>
+
+  <van-button round block color="#c0392b" plain bind:click="onDelete">删除这条记录</van-button>
+</view>

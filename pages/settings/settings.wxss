@@ -1,0 +1,8 @@
+.page { padding: 28rpx; display: flex; flex-direction: column; gap: 22rpx; }
+.card {
+  background: #fff; border-radius: 20rpx; padding: 30rpx;
+  box-shadow: 0 4rpx 14rpx rgba(184, 134, 80, 0.08);
+}
+.c-title { font-size: 30rpx; font-weight: 600; color: #3d2e1e; }
+.c-desc { margin-top: 10rpx; font-size: 24rpx; color: #a08b74; line-height: 38rpx; }
+.c-result { margin-top: 10rpx; font-size: 24rpx; color: #d97b28; }

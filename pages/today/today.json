@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "dish-card": "/components/dish-card/index",
+    "van-empty": "@vant/weapp/empty/index",
+    "van-button": "@vant/weapp/button/index"
+  }
+}
