@@ -17,7 +17,7 @@
     "urlCheck": true
   },
   "compileType": "miniprogram",
-  "appid": "touristappid",
+  "appid": "wxa9f394be989dd3c3",
   "projectname": "wechat-kitchen",
   "cloudfunctionRoot": "cloudfunctions/",
   "miniprogramRoot": "./"
